@@ -1,0 +1,72 @@
+﻿.header{
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  border-top: 3px solid #000;
+  border-bottom: 3px solid #000;
+  padding: 8px 16px;
+  gap: 8px;
+}
+
+.header > .columns,
+.row {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+}
+
+/* Give each column a consistent width so header and rows align */
+.header > h3,
+.row h2 {
+  width: 22%; /* adjust percentage as needed */
+  margin: 0 8px;
+  box-sizing: border-box;
+}
+
+.header > h3:last-child,
+.row select {
+  width: 12%;
+  max-width: 160px;
+}
+
+/* Make select visually smaller */
+.row select {
+  padding: 4px 10px;
+  margin: 0 8px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Row padding and visual separation */
+.row {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Smaller screens: stack columns */
+@media (max-width: 600px) {
+  .header > h3,
+  .row h2,
+  .row select {
+    width: auto;
+    margin-right: 12px;
+  }
+  .header > .columns,
+  .row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+.delete-btn {
+  background-color: #f75d60;
+  color: rgb(226, 23, 23);
+  border: none;
+  padding: 6px 12px;
+  justify-self: flex-end;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+

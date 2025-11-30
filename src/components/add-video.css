@@ -1,0 +1,286 @@
+﻿.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100000; /* ensure modal is above navbars */
+  padding-top: 12px;
+}
+
+/* modal box */
+.modal-content {
+  background: #fff;
+  padding: 20px 20px 18px;
+  border-radius: 10px;
+  width: 520px;
+  max-width: calc(100% - 48px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  position: relative;
+
+  /* prevent modal from expanding page height */
+  max-height: calc(100vh - 40px); /* keep modal inside viewport */
+  overflow-y: auto;                /* internal scrolling */
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* pop animation */
+@keyframes popIn {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* close button (top-right) */
+.close-btn {
+  position: sticky;
+  top: 8px;
+  align-self: flex-end;
+  z-index: 100001; /* above modal content */
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #333;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* title */
+.modal-title {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  color: #111;
+}
+
+/* form */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* equal space between each .field row */
+}
+.modal-form .field {
+  display: flex;
+  flex-direction: column;
+  /* margin-bottom removed to rely on .modal-form gap */
+}
+.label-text {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #444;
+}
+.modal-form input {
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+}
+.modal-form input:focus {
+  border-color: #0a74ff;
+  box-shadow: 0 0 0 3px rgba(10,116,255,0.08);
+}
+
+/* actions */
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.save-btn {
+  background: #0a74ff;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cancel-btn {
+  background: transparent;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* file list scroll area when many files */
+.file-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(40vh); /* use viewport-relative height */
+  overflow-y: auto;
+  padding-right: 8px; /* avoid clipped scrollbar */
+}
+
+/* file drop area */
+.file-drop {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px dashed #ddd;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+}
+.file-drop.drag-over {
+  border-color: #0a74ff;
+  background: rgba(10,116,255,0.03);
+}
+
+/* counter + remove all area */
+.file-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  gap: 12px;
+}
+.file-counter {
+  font-size: 13px;
+  color: #333;
+}
+
+/* price row: label left, select right on same row */
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.price-select {
+  min-width: 110px;
+  max-width: 160px;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+}
+
+/* confirm overlay inside modal-content */
+.confirm-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.35);
+  z-index: 100010;
+  pointer-events: auto;
+}
+.confirm-box {
+  background: #fff;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  text-align: center;
+}
+.confirm-text {
+  margin: 0 0 12px 0;
+  color: #222;
+  font-weight: 600;
+}
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* thumbnail field */
+.thumbnail-field .thumb-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 6px;
+}
+.thumb-drop {
+  padding: 10px;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 8px;
+  border: 2px dashed #ddd;
+  cursor: pointer;
+  background: transparent;
+  width: 220px;
+  box-sizing: border-box;
+}
+.thumb-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  padding: 6px;
+  background: #fafafa;
+  width: 220px;
+}
+.thumb-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.thumb-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ensure thumbnail doesn't push modal beyond viewport on small screens */
+@media (max-width: 640px) {
+  .thumbnail-field .thumb-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .thumb-drop, .thumb-preview { width: 100%; }
+}
+
+/* responsive tweaks */
+@media (max-width: 480px) {
+  .modal-content {
+    width: calc(100% - 28px);
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+  }
+  .close-btn { top: 6px; right: 6px; }
+  .price-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .price-select { width: 100%; }
+}
+@media (max-width: 640px) {
+  .modal-content {
+    width: calc(100% - 28px);
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+  }
+  .file-list { max-height: calc(35vh); }
+}
+
+
